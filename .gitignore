@@ -1,0 +1,35 @@
+# Unreal Engine 5 generated / cached folders
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+.vs/
+.idea/
+.vscode/
+
+# Compiled / IDE artifacts
+*.sln
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+*.xcodeproj
+*.xcworkspace
+*.code-workspace
+compileCommands_*.json
+
+# Logs and crash dumps
+*.log
+*.dmp
+*.stackdump
+
+# OS files
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# Local temporary / agent scratch
+.antislop-pixel/
+tmp/
