@@ -19,7 +19,7 @@ This game is a solo portfolio experiment **(User Decision)** built to showcase t
 2. Procedural textures (zero dependency on massive hand-painted texture libraries) **(User Decision)**.
 3. Procedural animation (minimal hand-keyed animation) **(User Decision)**.
 
-The target player experience is raw, grounded, visceral immersion **(User Decision)**. The player feels the weight of drawing wood and string, hears arrows whistle through damp air, and survives tense engagements against tactical AI archers without video-game HUD crutches.
+The target player experience is raw, grounded, visceral immersion **(User Decision)**. The player feels the weight of drawing wood and string, hears arrows whistle through damp air, and survives tense engagements against tactical AI archers with unobtrusive aim and survival information.
 
 ---
 
@@ -27,7 +27,7 @@ The target player experience is raw, grounded, visceral immersion **(User Decisi
 
 ### Goals
 - Deliver a playable vertical slice of one compact misty forest-cliff sector with 5 to 8 tactical AI archers **(Proposal)**, verified in Editor PIE and packaged as a standalone Windows `.exe` at M5 **(Proposal)**.
-- Achieve convincing *Bodycam* immersion using a chest-mounted camera **(User Decision)** with **decoupled deadzone free-aim** **(User Decision)**, raw lens optics, organic motion, slow auto-exposure, and zero traditional HUD.
+- Achieve convincing *Bodycam* immersion using a chest-mounted camera **(User Decision)** with **decoupled deadzone free-aim** **(User Decision)**, raw lens optics, organic motion, slow auto-exposure, and a Hybrid Diegetic + Minimal Tactical HUD **(User Decision)**.
 - Build environment and prop surfaces with **hybrid procedural textures**: live Substrate shader math for macro variation, wetness, moss, and puddles, combined with lightweight offline procedural bakes for heavy micro-normals **(User Decision)**.
 - Allow free/engine/Fab sample assets plus **Tripo AI-generated meshes** **(User Decision)** for base geometry, locomotion, and dry foley, re-shaded with project procedural materials and driven by procedural animation.
 - Drive bow flex, string deformation, arrow flight oscillation, knife swap/slash, player sway, breath/fatigue, and hit reactions procedurally via Control Rig, IK, spring solvers, and physics **(Proposal)**.
@@ -45,7 +45,7 @@ The target player experience is raw, grounded, visceral immersion **(User Decisi
 - CI/CD pipelines, branch protection, automated PR bots, or store-shipping packaging on GitHub **(User Decision: repo is for saving change history)**.
 
 ### Anti-Goals (Failure even if it technically works)
-- **Arcade shooting gallery:** Hitscan arrows, instant draw, crosshair overlays, floating damage numbers, or glowing red enemy outlines.
+- **Arcade shooting gallery:** Hitscan arrows, instant draw, floating damage numbers, or glowing red enemy outlines.
 - **Unplayable Chest Cam:** Bow riser or arm obscuring the center of the lens so completely that players miss at 10 meters purely due to blind guesswork.
 - **Unfair AI:** Instant aimbot arrows fired through dense fog without audible draw telegraphs or realistic draw/hold time.
 - **Static diorama:** Gorgeous screenshots where trees, bow, string, breath, and enemies feel stiff or disconnected in motion.
@@ -93,7 +93,7 @@ The target player experience is raw, grounded, visceral immersion **(User Decisi
 
 ### Pillars
 1. **Tactile Realism First:** Drawing, holding, releasing, and retrieving an arrow should feel physical through tension, wood creak, recoil, and surface impact.
-2. **Diegetic Bodycam Immersion:** No reticle, no ammo counter, no minimap, no health bar. State is communicated through posture, breathing, lens optics, trembling arms, audio, and visible arrows in the quiver or ground.
+2. **Hybrid Diegetic + Minimal Tactical HUD (User Decision)**. No minimap or arcade health bar. State is communicated through posture, breathing, lens optics, trembling arms, audio, and visible arrows in the quiver or ground.
 3. **Fair Tactical AI:** Enemies fight smart using terrain, sound, and flanking, yet stay readable and human with audible bow draw, imperfect moving shots, and realistic reload cadence.
 4. **Procedural Craft:** Show what Unreal Engine 5.9 can generate mathematically across both surfaces (Substrate) and movement (Control Rig + IK + springs).
 
@@ -428,7 +428,7 @@ Per user instruction, the GitHub repo exists primarily to **save change history 
 
 1. **M0 — Toolchain & Repo Backup:** Verify/install VS 2022 C++ toolchain, convert `Test1` to Hybrid C++, configure Git + LFS + GitHub backup push. *Verify:* Project compiles clean and initial commit appears on GitHub.
 2. **M1 — Greybox Archery & Knife Gym (`L_Gym_ArcheryTest`):** Player moves with temporary chest-cam + decoupled deadzone free-aim, draws/releases substepped ballistic arrow with wind/drop/embed/retrieve, tests wood/stone/leather/target hit zones, plus basic stealth knife takedown/slash. *Verify:* Arrows drop realistically, embed on wood, ricochet/break on stone, can be picked back up, and knife takedown works from behind.
-3. **M2 — Procedural Animation & Chest Cam Feel:** Full-body Control Rig (with Tripo AI/sample bow, arrow, knife meshes cleaned & rigged), bow limb flex, string tracking, arrow flex, canted posture, free-aim spine split, breathing/tremor, lens distortion/auto-exposure post-process. *Verify:* 10-second draw-and-shoot clip feels weighty and readable from chest cam free-aim without crosshair.
+3. **M2 — Procedural Animation & Chest Cam Feel:** Full-body Control Rig (with Tripo AI/sample bow, arrow, knife meshes cleaned & rigged), bow limb flex, string tracking, arrow flex, canted posture, free-aim spine split, breathing/tremor, lens distortion/auto-exposure post-process. *Verify:* 10-second draw-and-shoot clip feels weighty and readable from chest cam free-aim with the projected sight.
 4. **M3 — Procedural Texture Ravine (`L_Ravine_Main`):** Non-World-Partition compact ravine, hybrid single-slab Substrate master materials (baked `512`–`1024` micro-detail + live macro/wetness/moss/puddles), LOD static meshes, tuned overcast fog, 3-lane stealth ravine layout, calibration target at spawn. *Verify:* GTX 1060-equivalent scalability profile runs smoothly (target 45–60 FPS @ 1080p TSR 50%–67%, VRAM < 4.5GB) while materials show zero obvious tiling repetition.
 5. **M4 — Tactical AI Archers:** `AI Perception` (progressive fog-adjusted sight + concealment volumes + hearing), `StateTree`/BT, `EQS` cover + flanking, shared procedural bow draw, physical hit reactions & ragdoll. *Verify:* Shooting near an archer triggers investigate/cover/flank loops; wounding slows them; killing leaves embedded arrow in ragdoll; stealth knife kills unaware targets quietly.
 6. **M5 — MetaSounds, Packaging & Portfolio Polish:** Procedural wood creak, arrow Doppler whistle, knife foley, cliff echo reverb, biometrics, minimal sector clear/death restart loop, plus standalone Windows `.exe` cook/package check with PSO precaching. *Verify:* Full playthrough of 6 archers from stealth spawn to clear/restart runs smoothly in both PIE and packaged `.exe` with headphones.
@@ -457,3 +457,60 @@ Per user instruction, the GitHub repo exists primarily to **save change history 
 | **Knife fallback expands into full melee scope creep** | Low-Med | Strictly cap to 1 rear silent takedown + 1 desperate CQB slash/stab; no combos, parries, or weapon-switching trees. |
 | **AI shoots through fog unfairly or feels blind** | Medium | Progressive awareness meter scaled by `FogSightScale` and `ECC_Concealment`, audible draw telegraph (`0.9s+`), cap simultaneous flankers to 2. |
 | **Large UE binary history bloats GitHub repo** | Low-Med | Configure Git LFS from commit 1; keep baked procedural maps compact (`1024`–`2048`). |
+
+## Hybrid Diegetic + Minimal Tactical HUD (User Decision)
+
+Posture, breathing, string tension and radial optics carry the physical cues. A small sight projects the same muzzle ray used on release, including tremor exactly once. It indicates direction before drop and wind. Draw below 25%, usable tension, overhold, held breath, empty quiver and knife have distinct geometry. Show quiver, draw, arm stamina, breath, stance, concealment, wound icon and remaining archers at the safe edges. Show [E] Retrieve Arrow and [F] Stealth Takedown only on valid targets. Keep hitscan arrows, damage numbers and glowing enemy outlines out.
+
+Pause opens over play. Settings persist mouse sensitivity, shake, reduced flashing and reduced camera motion. SECTOR CLEARED or SIGNAL LOST takes priority with shots, hits, elapsed time and [R] restart. Reserve bone on opaque slate for readable text, moss for emphasis. Minimum gameplay contrast 4.5 to 1 and 18 px at 1080p.
+
+### OpenGameUI selection before implementation
+
+On 22 December the [MCP endpoint](https://gui.opengame.io/mcp) returned HTTP 500 on initialize and tools/list. Searched the same public /v1/search and /v1/sets catalog for stealth, sniper and archery and inspected the following generated game-inspired studies. The catalog labels them as generated design studies.
+
+- [Lens Zero Breach, Bodycam](https://opengame.io/gui?set=lens-zero-breach&screen=fisheye-bodycam-porch-gun-game-tactical-hud) uses a minute center point, fine uppercase telemetry and negative space. Combine this with [Rooftop Service Route, Hitman 3](https://opengame.io/gui?set=rooftop-service-route&screen=rooftop-stealth-hud) corner equipment and concealment indicators. Add a moving tension arc or recurve ticks for archery.
+- [Roofline Quiet Route, Sly Cooper](https://opengame.io/gui?set=roofline-quiet-route&screen=noir-pause-screen) gives pause a short vertical list with one strong selection. [Hitman 3 options study](https://opengame.io/gui?set=rooftop-service-route&screen=options-and-guidance-settings) aligns sans labels and values across a darkened scene. Use a single moss selection with a pointer.
+- [Lanterns over Kiso, Tenchu](https://opengame.io/gui?set=lanterns-over-kiso&screen=debrief) leads with a bold condensed outcome above smaller aligned details, leaving the scene visible. Keep one restart instruction and omit scores and rewards.
+
+### Pre-change instrumentation
+
+Standalone UE 5.9, RTX 4060 8 GB, offscreen 1920 x 1080, screen percentage 60, stat unit enabled, CSV profile median frames 196 through 495 of 550, initial spawn, audio off. Game / Draw / GPU in ms were 2.777 / 7.106 / 6.550 in Gym and 3.837 / 7.840 / 7.119 in Ravine. The GTX 1060 budget requires a separate run.
+
+### FigCraft and implementation (User Decision)
+
+[NOCK.figcraft](../../figcraft/NOCK.figcraft) holds the gameplay, menu and result flows plus a sight comparison board. [NockIcons.figcraft](../../figcraft/NockIcons.figcraft) supplies the seven icon textures imported under /Game/Core/UI. [Controls and test instructions](../../figcraft/README.md) cover the prototype and runtime. UMG handles focus and state changes, Slate draws in DPI-adjusted coordinates and a camera material instance controls the single lens pass. A stack in the local widget handles the two menus. Gameplay remains keyboard and mouse only.
+
+Inspected UE mesh descriptions before placing the rig. Bounds below are in cm in imported local space at scale 1.
+
+| Forma asset | Center | Full size | Registration |
+| --- | --- | --- | --- |
+| RecurveBow | 0.88, -0.03, 0 | 12.90 ? 3.95 ? 125.59 | Grip near origin, limbs along Z. Yaw 180? puts the hemp ends at X -6 and Z ?62. Mask only hemp_string, keep walnut, leather_grip and shelf. |
+| WoodArrow | -33.10, -0.55, 0 | 77.80 ? 3.50 ? 4.04 | Local +X. Feather end at -72, steel point at +5.8, wood shaft. |
+| HuntingKnife | 1.46, -0.55, 0 | 26.61 ? 3.20 ? 2.10 | Blade extends +X from the guard, handle and pommel extend -X. |
+
+The muzzle lies on the shaft axis at a plane 48 cm ahead of the pivot. The player sends the final tremor-bearing direction directly to the bow. AI continues to use its existing release interface. Stance and equipment changes publish events. Context queries run every 80 ms and the action validates again. The KBM map now swizzles W and S into Y, negates S and A, and sums opposed keys.
+
+### Gym experiments (Proposal, pending player preference)
+
+- **Snappy** is the initial tuning. At a scripted 60 Hz, 250 ms into a 30? turn it reached 29.48? versus 25.24? for **weighty**. At 500 ms the 18? free-aim offset had decayed to 3.59? versus 9.16?. Both stayed on the correct side of the target over two seconds. Snappy loses less tracking time on reversal. The weighty profile retains more offset while walking. These were scripted solver trials in Gym.
+- **Dot and arc** is the initial sight. On the 12 m bullseye the dot occupies a 3 px center with a 6 px dark surround at 1080p. At full tension the arc sits 11 px from center. The alternative leaves the inner 7 px clear but places four hooks across the rim. The dot gives a more explicit release point and displays continuous tension. Both are selectable.
+- Straight visibility traces hit CalibBullseye_12m on the stump. Neutral and paired negative and positive 18? yaw / 12? pitch edges measured 1.05, 1.06 and 1.04 px between projected muzzle-ray aim and projected impact. Applying the material's inverse radial UV model to the impact gave 1.05, 3.06 and 0.81 px. These are computed screen distances before gravity and wind, without reading back individual shader pixels.
+- The clock test merged 0.05 and 0.15 speeds 30 ms apart, held 0.05 through 110 ms and restored the initial 0.73 by 131 ms. Decay reached zero within 1/1.8 seconds at 0.05. Travel during a large cue entered Ravine with dilation 1, trauma and angular offset zero, and 100? FOV. The sprint, knife and expired-buffer cases exercised native handlers. A controller flush tested cancellation.
+- PIE instantiated BP_PlayerArcher, NockPlayerController, NockHUD and exactly one visible NockDisplay in each map. Standalone captures covered 1280 ? 720, 1920 ? 1080 and 2560 ? 1080, including both menu levels. No overlapping labels or clipped menus were observed. Minimum type is 14 pt (about 18.7 px at 96 DPI) at reference size. Linear luminance gives over 9:1 for the dimmest gameplay text against slate. The muted 720p wound run used all three reductions.
+
+### Post-change frame times
+
+Same stat unit and 300-frame CSV median protocol on the RTX 4060 with the editor open in the background. Game and Draw can overlap GPU work. The numbers are milliseconds per frame.
+
+| Map and run | Game | Draw | GPU | GPU change vs original |
+| --- | ---: | ---: | ---: | ---: |
+| Gym original | 2.777 | 7.106 | 6.550 | ? |
+| Gym final | 2.477 | 7.157 | 6.736 | +0.186 |
+| Ravine original | 3.837 | 7.840 | 7.119 | ? |
+| Ravine final | 3.241 | 11.464 | 11.225 | +4.106 |
+| Ravine final code with original environment materials in a test copy | 3.601 | 7.529 | 7.130 | +0.011 |
+| Ravine final, GI, reflection and shadow groups set to Medium | 2.897 | 6.118 | 4.835 | -2.284 |
+
+The initial project logged missing Nanite and instanced mesh usage flags and rendered default materials. Saved the engine-generated usage flags for BowCraft, BarkWood, MossFoliage and CliffRock. The extra Ravine cost follows the three environment materials in the controlled rerun. A second final run with the editor closed measured 11.199 ms GPU. Medium used only launch-time overrides for sg.GlobalIlluminationQuality, sg.ReflectionQuality and sg.ShadowQuality at 1. Project defaults are unchanged. Repeat on a physical GTX 1060 before signing off the target.
+
+A first ultrawide probe assumed that 25 frames after knife activation must still be inside cooldown. Screenshot I/O invalidated that assumption. The corrected probe starts a fresh swing and advances to 100 ms before recovery. Both the queued action and expired request passed on rerun. Physical focus loss, player preference, and a muted end-to-end takedown with all accessibility options enabled still need a hands-on pass.
